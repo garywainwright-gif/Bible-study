@@ -45,15 +45,17 @@
     return (lines || []).map((line) => `<p>${escapeHtml(line)}</p>`).join("");
   }
 
-  async function fetchVersion(reference, versionId) {
-    const url = `https://bible-api.com/${encodeRef(reference)}?translation=${versionId}`;
-    let response;
+  const WEB_TRANSLATION = "ENGWEBP";
+  const chapterCache = new Map();
+  let booksPromise = null;
+
+  async function fetchJson(url) {
     let lastError;
     for (let attempt = 0; attempt < 4; attempt += 1) {
       try {
-        response = await fetch(url);
-        if (response.ok) break;
-        lastError = new Error(`Could not load ${versionId.toUpperCase()}`);
+        const response = await fetch(url);
+        if (response.ok) return response.json();
+        lastError = new Error("Could not load the World English Bible");
         if (response.status !== 429 && response.status < 500) {
           throw lastError;
         }
@@ -61,32 +63,151 @@
         lastError = error;
         if (attempt === 3) throw error;
       }
-      if (response && response.ok) break;
-      if (attempt === 3) {
-        throw lastError || new Error(`Could not load ${versionId.toUpperCase()}`);
-      }
       await new Promise((resolve) => setTimeout(resolve, 500 * (attempt + 1)));
     }
-    if (!response || !response.ok) {
-      throw lastError || new Error(`Could not load ${versionId.toUpperCase()}`);
+    throw lastError || new Error("Could not load the World English Bible");
+  }
+
+  function flattenVerseContent(content) {
+    const parts = [];
+    const walk = (item) => {
+      if (item == null) return;
+      if (typeof item === "string") {
+        parts.push(item);
+        return;
+      }
+      if (Array.isArray(item)) {
+        item.forEach(walk);
+        return;
+      }
+      if (item.text) parts.push(item.text);
+      if (item.content) walk(item.content);
+    };
+    walk(content);
+    return parts.join(" ").replace(/\s+/g, " ").trim();
+  }
+
+  function bookKey(name) {
+    return String(name || "")
+      .toLowerCase()
+      .replace(/\./g, "")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+
+  async function findBook(name) {
+    if (!booksPromise) {
+      booksPromise = fetchJson(
+        `https://bible.helloao.org/api/${WEB_TRANSLATION}/books.json`
+      ).catch((error) => {
+        booksPromise = null;
+        throw error;
+      });
     }
-    const data = await response.json();
-    const verses = Array.isArray(data.verses)
-      ? data.verses.map((verse) => ({
-          chapter: verse.chapter,
-          verse: verse.verse,
-          text: (verse.text || "").replace(/\s+/g, " ").trim()
-        }))
-      : [];
-    const text =
-      verses.length > 0
-        ? verses.map((verse) => verse.text).join(" ")
-        : (data.text || "").replace(/\s+/g, " ").trim();
+    const data = await booksPromise;
+    const aliases = {
+      psalm: "psalms",
+      "song of songs": "song of solomon",
+      canticles: "song of solomon",
+      revelations: "revelation"
+    };
+    const wanted = aliases[bookKey(name)] || bookKey(name);
+    return (data.books || []).find((book) =>
+      [book.id, book.name, book.commonName, book.shortName]
+        .filter(Boolean)
+        .some((value) => bookKey(value) === wanted)
+    );
+  }
+
+  async function loadChapter(bookId, chapter) {
+    const key = `${bookId}:${chapter}`;
+    if (!chapterCache.has(key)) {
+      chapterCache.set(
+        key,
+        fetchJson(
+          `https://bible.helloao.org/api/${WEB_TRANSLATION}/${bookId}/${chapter}.json`
+        ).catch((error) => {
+          chapterCache.delete(key);
+          throw error;
+        })
+      );
+    }
+    return chapterCache.get(key);
+  }
+
+  function parseReference(reference) {
+    const cleaned = String(reference || "")
+      .replace(/[–—]/g, "-")
+      .replace(/\s+/g, " ")
+      .trim();
+    const match = cleaned.match(
+      /^(.+?)\s+(\d+)(?::(\d+)(?:-(\d+)(?::(\d+))?)?)?$/
+    );
+    if (!match) {
+      throw new Error("Could not read that Bible reference.");
+    }
+    const startChapter = Number(match[2]);
+    const startVerse = match[3] ? Number(match[3]) : null;
+    let endChapter = startChapter;
+    let endVerse = startVerse;
+    if (match[4] && match[5]) {
+      endChapter = Number(match[4]);
+      endVerse = Number(match[5]);
+    } else if (match[4]) {
+      endVerse = Number(match[4]);
+    }
     return {
-      label: versionId.toUpperCase(),
-      text,
+      bookName: match[1],
+      startChapter,
+      startVerse,
+      endChapter,
+      endVerse
+    };
+  }
+
+  async function fetchVersion(reference) {
+    const parsed = parseReference(reference);
+    const book = await findBook(parsed.bookName);
+    if (!book) {
+      throw new Error("Could not load the World English Bible");
+    }
+
+    const verses = [];
+    for (
+      let chapter = parsed.startChapter;
+      chapter <= parsed.endChapter;
+      chapter += 1
+    ) {
+      const data = await loadChapter(book.id, chapter);
+      const chapterVerses = (data.chapter?.content || [])
+        .filter((item) => item.type === "verse")
+        .map((item) => ({
+          chapter,
+          verse: Number(item.number),
+          text: flattenVerseContent(item.content)
+        }));
+      chapterVerses.forEach((verse) => {
+        const afterStart =
+          chapter > parsed.startChapter ||
+          parsed.startVerse == null ||
+          verse.verse >= parsed.startVerse;
+        const beforeEnd =
+          chapter < parsed.endChapter ||
+          parsed.endVerse == null ||
+          verse.verse <= parsed.endVerse;
+        if (afterStart && beforeEnd) verses.push(verse);
+      });
+    }
+
+    if (!verses.length) {
+      throw new Error("Could not load the World English Bible");
+    }
+
+    return {
+      label: "WEB",
+      text: verses.map((verse) => verse.text).join(" "),
       verses,
-      formalRef: data.reference || reference
+      formalRef: reference
     };
   }
 
@@ -261,9 +382,9 @@
 
   async function fetchJobFinalSection() {
     const chapters = await Promise.all([
-      fetchVersion("Job 40", "bsb"),
-      fetchVersion("Job 41", "bsb"),
-      fetchVersion("Job 42", "bsb")
+      fetchVersion("Job 40"),
+      fetchVersion("Job 41"),
+      fetchVersion("Job 42")
     ]);
     const verses = [
       ...chapters[0].verses.filter((verse) => Number(verse.verse) >= 6),
@@ -271,7 +392,7 @@
       ...chapters[2].verses.filter((verse) => Number(verse.verse) <= 6)
     ];
     return {
-      label: "BSB",
+      label: "WEB",
       text: verses.map((verse) => verse.text).join(" "),
       verses,
       formalRef: "Job 40:6-42:6"
@@ -285,21 +406,22 @@
     if (isBsbOnlyPassage(analysis)) {
       if (versionsLead) {
         versionsLead.textContent =
-          "This study shows the Berean Standard Bible (BSB) on the page.";
+          "This study shows the World English Bible (WEB) on the page.";
       }
       const bsbRow =
-        rows.find((row) => row.label === "BSB") ||
+        rows.find((row) => row.label === "WEB") ||
         rows[0] || {
-          label: "BSB",
-          text: "Could not load the Berean Standard Bible for this passage.",
+          label: "WEB",
+          text: "Could not load the World English Bible for this passage.",
           verses: []
         };
-      const note = notes.bsb
-        ? `<p class="version-note">${escapeHtml(notes.bsb)}</p>`
+      const noteText = notes.web || notes.bsb;
+      const note = noteText
+        ? `<p class="version-note">${escapeHtml(noteText)}</p>`
         : "";
       document.getElementById("versions-content").innerHTML = `
         <div class="version-row">
-          <div class="version-name">BSB</div>
+          <div class="version-name">WEB</div>
           <div>
             ${formatVersionText(bsbRow)}
             ${note}
@@ -401,7 +523,7 @@
           return { ...item };
         }
         try {
-          const row = await fetchVersion(item.ref, "kjv");
+          const row = await fetchVersion(item.ref);
           return { ...item, text: row.text, ref: row.formalRef || item.ref };
         } catch {
           return { ...item };
@@ -640,12 +762,12 @@
           ? `${extract.label} — ${extract.ref}`
           : extract.ref;
         try {
-          const row = await fetchVersion(extract.ref, "bsb");
+          const row = await fetchVersion(extract.ref);
           return `
             <div class="passage-extract">
               <p class="passage-extract-ref">
                 ${escapeHtml(heading)}
-                <span class="passage-extract-version">BSB</span>
+                <span class="passage-extract-version">WEB</span>
               </p>
               ${formatVersionText(row)}
             </div>`;
@@ -944,15 +1066,11 @@
       const earlyCurated = findCuratedAnalysis(requested);
       const useBsbOnly = isBsbOnlyPassage(earlyCurated || { reference });
 
-      const versionResults = await Promise.allSettled(
-        useBsbOnly
-          ? [
-              earlyCurated && /^job\s*40/i.test(normalizeRef(earlyCurated.reference))
-                ? fetchJobFinalSection()
-                : fetchVersion(reference, "bsb")
-            ]
-          : PD_VERSIONS.map((version) => fetchVersion(reference, version.id))
-      );
+      const versionResults = await Promise.allSettled([
+        earlyCurated && /^job\s*40/i.test(normalizeRef(earlyCurated.reference))
+          ? fetchJobFinalSection()
+          : fetchVersion(reference)
+      ]);
 
       const rows = versionResults
         .filter((result) => result.status === "fulfilled")
@@ -961,8 +1079,8 @@
       if (!rows.length) {
         throw new Error(
           useBsbOnly
-            ? "Could not load the Berean Standard Bible for that reference."
-            : "No public-domain translations returned for that reference."
+            ? "Could not load the World English Bible for that reference."
+            : "Could not load the World English Bible for that reference."
         );
       }
 

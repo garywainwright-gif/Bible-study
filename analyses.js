@@ -47,7 +47,7 @@ window.BIBLE_ANALYSES = {
       }
     ],
     versionNotes: {
-      bsb: "In the BSB, watch how the heavenly scene and Job’s confession in 1:21 are phrased—especially “The LORD gave and the LORD has taken away” and the naming of the adversary."
+      web: "In the WEB, watch how the heavenly scene and Job’s confession in 1:21 are phrased—especially “The LORD gave, and the LORD has taken away” and the naming of the adversary."
     },
     expressions: [
       {
@@ -267,7 +267,7 @@ window.BIBLE_ANALYSES = {
       }
     ],
     versionNotes: {
-      bsb: "In the BSB, notice “Shall we accept from God both good and adversity?”—and how the wife’s counsel and the heavenly challenge are worded for modern readers."
+      web: "In the WEB, notice “Shall we receive good at the hand of God, and shall we not receive evil?”—and how the wife’s counsel and the heavenly challenge are worded for modern readers."
     },
     expressions: [
       {
@@ -431,7 +431,7 @@ window.BIBLE_ANALYSES = {
       }
     ],
     versionNotes: {
-      bsb: "In the BSB, read 19:25–27 carefully: “I know that my Redeemer lives…” and the wording around seeing God. Notice how a modern translation keeps the confession’s force while staying clear."
+      web: "In the WEB, read 19:25–27 carefully: “I know that my Redeemer lives…” and the wording around seeing God. Notice how a modern translation keeps the confession’s force while staying clear."
     },
     expressions: [
       {
@@ -780,7 +780,7 @@ window.BIBLE_ANALYSES = {
       }
     ],
     versionNotes: {
-      bsb: "In the BSB, follow the mining description into the refrain “But where can wisdom be found…?” and land on 28:28: “the fear of the Lord, that is wisdom, and to turn away from evil is understanding.”"
+      web: "In the WEB, follow the mining description into the refrain “But where will wisdom be found…?” and land on 28:28: “the fear of the Lord, that is wisdom. To depart from evil is understanding.”"
     },
     expressions: [
       {
@@ -1137,7 +1137,7 @@ window.BIBLE_ANALYSES = {
       }
     ],
     versionNotes: {
-      bsb: "In the BSB, follow the second whirlwind speech from 40:6 through Behemoth and Leviathan, then Job’s reply ending at 42:6: “I despise myself, and I repent in dust and ashes.”"
+      web: "In the WEB, follow the second whirlwind speech from 40:6 through Behemoth and Leviathan, then Job’s reply ending at 42:6: “I abhor myself, and repent in dust and ashes.”"
     },
     expressions: [
       {
@@ -1394,7 +1394,7 @@ window.BIBLE_ANALYSES = {
         revealLabel: "Reveal theologian comments",
         requireAnswer: true,
         commentsSummary:
-          "In 42:6 Job retracts his words and, in the BSB, repents in dust and ashes. The Hebrew verb can also carry the sense of being comforted or consoled. Both readings describe the place he has reached after seeing God. As repentance, the verse marks the end of his protest: he withdraws the charges that put God’s rule on trial, and he takes the low place of dust and ashes. As comfort, the verse marks rest after the storm: having seen the Lord, Job is no longer sustained by argument, but is consoled in God’s presence. The two senses belong together. Job arrives where protest gives way, and where the sufferer is comforted not by a full explanation of his pain, but by God himself.",
+          "In 42:6 Job, in the WEB, abhors himself and repents in dust and ashes. The Hebrew verb can also carry the sense of being comforted or consoled. Both readings describe the place he has reached after seeing God. As repentance, the verse marks the end of his protest: he withdraws the charges that put God’s rule on trial, and he takes the low place of dust and ashes. As comfort, the verse marks rest after the storm: having seen the Lord, Job is no longer sustained by argument, but is consoled in God’s presence. The two senses belong together. Job arrives where protest gives way, and where the sufferer is comforted not by a full explanation of his pain, but by God himself.",
         comments: [
           {
             name: "Job 42:6",
