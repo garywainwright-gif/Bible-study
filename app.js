@@ -47,9 +47,28 @@
 
   async function fetchVersion(reference, versionId) {
     const url = `https://bible-api.com/${encodeRef(reference)}?translation=${versionId}`;
-    const response = await fetch(url);
-    if (!response.ok) {
-      throw new Error(`Could not load ${versionId.toUpperCase()}`);
+    let response;
+    let lastError;
+    for (let attempt = 0; attempt < 4; attempt += 1) {
+      try {
+        response = await fetch(url);
+        if (response.ok) break;
+        lastError = new Error(`Could not load ${versionId.toUpperCase()}`);
+        if (response.status !== 429 && response.status < 500) {
+          throw lastError;
+        }
+      } catch (error) {
+        lastError = error;
+        if (attempt === 3) throw error;
+      }
+      if (response && response.ok) break;
+      if (attempt === 3) {
+        throw lastError || new Error(`Could not load ${versionId.toUpperCase()}`);
+      }
+      await new Promise((resolve) => setTimeout(resolve, 500 * (attempt + 1)));
+    }
+    if (!response || !response.ok) {
+      throw lastError || new Error(`Could not load ${versionId.toUpperCase()}`);
     }
     const data = await response.json();
     const verses = Array.isArray(data.verses)
@@ -203,11 +222,20 @@
     if (Array.isArray(row.verses) && row.verses.length) {
       return `<div class="version-text">${row.verses
         .map(
-          (verse) => `
+          (verse) => {
+            const multiChapter = row.verses.some(
+              (item) => item.chapter && item.chapter !== row.verses[0].chapter
+            );
+            const label =
+              multiChapter && verse.chapter
+                ? `${verse.chapter}:${verse.verse}`
+                : String(verse.verse);
+            return `
           <p class="verse-line">
-            <sup class="verse-num">${escapeHtml(String(verse.verse))}</sup>
+            <sup class="verse-num">${escapeHtml(label)}</sup>
             <span>${escapeHtml(verse.text)}</span>
-          </p>`
+          </p>`;
+          }
         )
         .join("")}</div>`;
     }
@@ -216,16 +244,38 @@
   }
 
   function isBsbOnlyPassage(analysis) {
-    return /^job\s*(1|2|19)\b/i.test(normalizeRef(analysis?.reference || ""));
+    return /^job\s*(1|2|19|28|40)\b/i.test(normalizeRef(analysis?.reference || ""));
   }
 
   function findCuratedAnalysis(candidate) {
     const key = normalizeRef(candidate);
     if (analyses[key]) return analyses[key];
+    if (/^job\s*(40|41|42)(\b|:)/.test(key) && analyses["job 40"]) {
+      return analyses["job 40"];
+    }
     return Object.entries(analyses).find(([refKey]) => {
       if (key === refKey) return true;
       return key.startsWith(`${refKey}:`) || key.startsWith(`${refKey} `);
     })?.[1];
+  }
+
+  async function fetchJobFinalSection() {
+    const chapters = await Promise.all([
+      fetchVersion("Job 40", "bsb"),
+      fetchVersion("Job 41", "bsb"),
+      fetchVersion("Job 42", "bsb")
+    ]);
+    const verses = [
+      ...chapters[0].verses.filter((verse) => Number(verse.verse) >= 6),
+      ...chapters[1].verses,
+      ...chapters[2].verses.filter((verse) => Number(verse.verse) <= 6)
+    ];
+    return {
+      label: "BSB",
+      text: verses.map((verse) => verse.text).join(" "),
+      verses,
+      formalRef: "Job 40:6-42:6"
+    };
   }
 
   function renderVersions(reference, rows, analysis) {
@@ -896,7 +946,11 @@
 
       const versionResults = await Promise.allSettled(
         useBsbOnly
-          ? [fetchVersion(reference, "bsb")]
+          ? [
+              earlyCurated && /^job\s*40/i.test(normalizeRef(earlyCurated.reference))
+                ? fetchJobFinalSection()
+                : fetchVersion(reference, "bsb")
+            ]
           : PD_VERSIONS.map((version) => fetchVersion(reference, version.id))
       );
 
@@ -933,7 +987,7 @@
           studyImage.alt =
             "Job afflicted and pleading upward while his friends sit with him in the desert";
           visual.hidden = false;
-        } else if (/^job\s*[12]\b/i.test(refKey)) {
+        } else if (/^job\s*(1|2|28|40)\b/i.test(refKey)) {
           studyImage.src = "job.jpg";
           studyImage.alt =
             "Job sitting in ashes among ruins after loss, looking upward in grief";
@@ -968,7 +1022,7 @@
       studyEl.hidden = true;
       setStatus(
         error.message ||
-          "Could not load that reference. Try a form like Job 1, Job 2, or Job 19."
+          "Could not load that reference. Try a form like Job 1, Job 2, Job 19, Job 28, or Job 40:6-42:6."
       );
     }
   }

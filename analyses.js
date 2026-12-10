@@ -1087,5 +1087,407 @@ window.BIBLE_ANALYSES = {
         ]
       }
     ]
+  },
+
+  "job 40": {
+    reference: "Job 40:6-42:6",
+    language: "Hebrew",
+    primaryText:
+      "I have heard of thee by the hearing of the ear: but now mine eye seeth thee. Wherefore I abhor myself, and repent in dust and ashes.",
+    sense: [
+      "The Lord answers Job a second time from the whirlwind. He does not first explain the heavenly scenes of chapters 1–2. He asks whether Job will annul divine justice, then challenges him to take the warrior’s place: an arm like God’s, a thundering voice, majesty, and power to humble the proud and bury the wicked.",
+      "God then sets Behemoth and Leviathan before Job—creatures of immense strength and terror, made by God and mastered only by their Maker. The speech ends not with a diagram of suffering, but with Job’s confession: he has seen the Lord, and he repents in dust and ashes."
+    ],
+    original: {
+      text: "אֶשְׁמַע וָאֶרְאֶךָּ׃ עַל־כֵּן אֶמְאַס וְנִחַמְתִּי עַל־עָפָר וָאֵפֶר׃",
+      transliteration:
+        "…va-er’eka; ‘al-ken em’as ve-nichamti ‘al-‘afar va-efer. (Job 42:5-6)",
+      notes: [
+        "This section is the Lord’s second speech from the whirlwind, followed by Job’s final reply. Poetry continues, now as divine address rather than human dispute.",
+        "In 40:9, זְרוֹעַ (zeroa‘, “arm”) is the language of royal and warrior power. God asks whether Job has such an arm, or a voice that can thunder like his.",
+        "42:6 joins self-abasement with repentance: עָפָר וָאֵפֶר (‘afar va-efer, dust and ashes) is the posture of mourning already seen in Job 2:8, now turned into humble confession before the God he has seen."
+      ],
+      chips: ["Biblical Hebrew", "Divine speech", "עָפָר וָאֵפֶר · dust and ashes"]
+    },
+    words: [
+      {
+        lemma: "מִשְׁפָּט · mishpat",
+        gloss: "justice / judgment",
+        note: "In 40:8 the Lord asks whether Job would annul his justice. The issue is not whether Job has suffered, but whether a creature may void the Judge’s right to govern."
+      },
+      {
+        lemma: "זְרוֹעַ · zeroa‘",
+        gloss: "arm / strength",
+        note: "The warrior’s arm. God’s arm saves and judges; Job’s arm cannot take that place, nor save himself by his own right hand (40:14)."
+      },
+      {
+        lemma: "גָּאוֹן · ga’on",
+        gloss: "majesty / pride",
+        note: "Job is ironically told to clothe himself with majesty (40:10), then to look on the proud and bring them low. Divine majesty judges human pride."
+      },
+      {
+        lemma: "בְּהֵמוֹת · behemot",
+        gloss: "Behemoth",
+        note: "The great land creature of 40:15–24, often linked with the hippopotamus, though the poetry enlarges the portrait. God made him; only his Maker can approach him with the sword."
+      },
+      {
+        lemma: "לִוְיָתָן · livyatan",
+        gloss: "Leviathan",
+        note: "The terrifying sea creature of chapter 41. If no one dares stir him up, who can stand before the Lord who made him and owns all under heaven?"
+      }
+    ],
+    versionNotes: {
+      bsb: "In the BSB, follow the second whirlwind speech from 40:6 through Behemoth and Leviathan, then Job’s reply ending at 42:6: “I despise myself, and I repent in dust and ashes.”"
+    },
+    expressions: [
+      {
+        title: "“Would you annul My justice?”",
+        body: "The Lord’s second speech begins by naming the danger in Job’s defence: justifying himself in a way that puts God’s governance in the dock."
+      },
+      {
+        title: "“Do you have an arm like God’s?”",
+        body: "Warrior language. Thunder, majesty, wrath against the proud, and burial of the wicked belong to the Judge, not to the sufferer who longs for a hearing."
+      },
+      {
+        title: "“Then I will confess… your own right hand can save you”",
+        body: "If Job could do what only God can do, he would not need God. The challenge exposes creaturely limits and the need to submit to the One who judges in his time."
+      },
+      {
+        title: "Behemoth and Leviathan",
+        body: "God’s creatures display strength and terror beyond human mastery. They teach Job that the world is not his to rule, and that chaos itself is under the Lord’s hand."
+      },
+      {
+        title: "“Now mine eye seeth thee”",
+        body: "Hearing gives way to sight. Encounter with God, not a solved puzzle, brings Job to repentance in dust and ashes."
+      }
+    ],
+    historical: [
+      "This passage closes the divine speeches that answer the long dispute. Ancient hearers knew royal and warrior imagery for gods and kings; the Lord claims that role for himself alone.",
+      "Behemoth and Leviathan belong to the ancient world’s sense of untameable creatures and, in neighbouring cultures, of chaos powers. In Job they remain creatures: made by God, limited by God, and unable to be mastered by Job."
+    ],
+    author: [
+      "The poet lets God speak at length about creation rather than narrating the hidden wager of the prologue. Readers know more than Job, yet the speech still refuses to hand Job the courtroom transcript.",
+      "By ending Job’s reply at 42:6, before the restoration narrative, the author makes humble sight of God the climax of the argument."
+    ],
+    audience: [
+      "Sufferers who have demanded that God answer as a defendant, and friends whose systems of justice have already failed.",
+      "Readers are invited to fear the Lord who judges the proud, rules the wildest creatures, and meets the penitent in dust and ashes."
+    ],
+    culture: [
+      "Majesty, splendour, honour, and glory are royal dress. The challenge to “adorn yourself” borrows court imagery to show that Job is not the King.",
+      "Dust and ashes mark mourning and humiliation. Job sat in ashes in chapter 2; in 42:6 the same signs become the place of repentance before God."
+    ],
+    surrounding: {
+      overview:
+        "Job 40:6–42:6 is the Lord’s second speech and Job’s answering confession. It follows Job’s first reply to God and leads into the epilogue’s restoration.",
+      before: [
+        {
+          ref: "Job 40:3-5",
+          note: "Job has already laid his hand on his mouth after the first speech. The Lord speaks again, pressing the question of justice and power."
+        },
+        {
+          ref: "Job 38–39",
+          note: "The first whirlwind speech toured creation’s wonders. The second speech turns to judgment, pride, and creatures Job cannot tame."
+        }
+      ],
+      after: [
+        {
+          ref: "Job 42:7-9",
+          note: "The Lord rebukes the friends: they have not spoken of him what is right, as Job has. Job prays for them."
+        },
+        {
+          ref: "Job 42:10-17",
+          note: "After repentance and intercession, the Lord restores Job’s fortunes. The confession of 42:6 is not the last word of grace, but it is the turning point."
+        }
+      ]
+    },
+    application: [
+      "When suffering tempts you to put God on trial, remember the arm that judges the proud and the creatures you cannot rule. Humility is not denial of pain; it is refusing to take the Judge’s seat.",
+      "Ask for the sight Job received: to know God not only by report, but by encounter that leads to repentance, and then to trust the One who restores in his time."
+    ],
+    questions: [
+      {
+        prompt:
+          "How do you think Job would have felt after hearing the Lord describe himself as the warrior of 40:9-14?",
+        passageExtracts: [
+          { ref: "Job 40:6-8", label: "The challenge" },
+          { ref: "Job 40:9-14", label: "The warrior" }
+        ],
+        revealLabel: "Reveal theologian comments",
+        requireAnswer: true,
+        commentsSummary:
+          "After 40:9–14 Job would likely have felt exposed, small, and unable to take the place he had almost claimed. The Lord describes himself as the warrior who thunders, wears majesty, humbles the proud, and buries the wicked—then says that only if Job could do the same would his own right hand save him. The speech does not mock Job’s pain; it strips away the illusion that a sufferer can govern justice as God does. Awe, shame, and a dawning need to submit fit the movement toward 42:6.",
+        comments: [
+          {
+            name: "What Job hears",
+            body: "God asks whether Job has an arm like his, or a voice that thunders. He tells Job to clothe himself with majesty, unleash wrath, humble every proud person, and bury the wicked in the dust. Then the Lord would admit that Job’s own right hand could save him. Job, sitting in weakness, cannot do this."
+          },
+          {
+            name: "Likely feelings",
+            body: "Job had longed for God to appear and set his case right. Hearing God as warrior-king would bring awe and fear, and perhaps a painful recognition: the One he had questioned is the Judge who alone can overthrow pride. He would feel the gap between his complaint and God’s power."
+          },
+          {
+            name: "Matthew Henry",
+            body: "Henry reads the Lord’s questions as humbling Job’s pretence to contend with God. The challenge to act as Judge shows Job that he cannot save himself, and that justice belongs to the Lord who will deal with the proud."
+          },
+          {
+            name: "Toward repentance",
+            body: "The warrior description prepares Job’s later confession. Feeling small before God’s majesty is not the end of the story; it is the path from self-defence to “now mine eye seeth thee,” and to repentance in dust and ashes."
+          }
+        ]
+      },
+      {
+        prompt:
+          "Behemoth (40:15-25) and Leviathan (41:7-8) are pictures of strength and fierceness which oppose God. How would the battle in 40:19 and 41:7-8 bring comfort to Job?",
+        passageExtracts: [
+          { ref: "Job 40:15-24", label: "Behemoth" },
+          { ref: "Job 40:19", label: "The battle" },
+          { ref: "Job 41:7-8", label: "Leviathan" }
+        ],
+        revealLabel: "Reveal theologian comments",
+        requireAnswer: true,
+        commentsSummary:
+          "Behemoth and Leviathan picture strength and fierceness beyond Job’s power to master. Comfort comes because the battle is not left in Job’s hands. Only Behemoth’s Maker can draw the sword against him (40:19). Anyone who lays a hand on Leviathan remembers the fight and will not repeat it (41:7–8). Job cannot defeat such opposing power himself, but God can. The forces that oppose God are real, yet they are not ultimate: the Maker still holds the sword.",
+        comments: [
+          {
+            name: "Job 40:19",
+            body: "“He is the foremost of God’s works; only his Maker can draw the sword against him.” Behemoth’s strength opposes any human challenger, but not the God who made him. Job’s comfort is that the battle against such strength belongs to the Maker, not to the sufferer who cannot draw that sword."
+          },
+          {
+            name: "Job 41:7-8",
+            body: "“Can you fill his hide with harpoons or his head with fishing spears? If you lay a hand on him, you will remember the battle and never repeat it.” Leviathan’s fierceness cannot be pierced by Job’s weapons. That limit is painful, yet comforting: Job is not required to win a battle only God can finish."
+          },
+          {
+            name: "Comfort in the battle",
+            body: "Job has lived under powers he could not stop—loss, accusation, and hostility that felt larger than himself. Hearing that God can confront what opposes him means the fiercest strength is still under the Lord’s hand. Comfort is not that the battle is small, but that God is able to fight it."
+          },
+          {
+            name: "Matthew Henry",
+            body: "Henry reads these creatures as displays of God’s power in creation. If Job cannot master them, he should not contend with their Maker. The comfort for the afflicted is that God, who made these mighty works, also governs them."
+          }
+        ]
+      },
+      {
+        prompt:
+          "In Psalm 74:12-14, Isaiah 27:1 and Revelation 12:7-9 Leviathan is described as a supernatural enemy of the Lord. How does this description of satan help us to confront the reality of evil when we are hurting?",
+        passageExtracts: [
+          { ref: "Psalm 74:12-14", label: "Psalm 74" },
+          { ref: "Isaiah 27:1", label: "Isaiah 27" },
+          { ref: "Revelation 12:7-9", label: "Revelation 12" },
+          { ref: "Job 41:7-8", label: "Leviathan in Job" }
+        ],
+        revealLabel: "Reveal theologian comments",
+        requireAnswer: true,
+        commentsSummary:
+          "These passages portray Leviathan as more than a fierce creature: a dragon-like enemy whom the Lord crushes, judges with the sword, and casts down. Revelation names that dragon as Satan, the deceiver. When we are hurting, this helps us face evil honestly without giving it the last word. Evil is real and hostile, yet it is not equal to God. The Lord has already broken the heads of Leviathan, and the dragon is not strong enough to hold heaven. Sufferers can lament harm, refuse to call evil good, and still rest in the God who judges and defeats it.",
+        comments: [
+          {
+            name: "Psalm 74:12-14",
+            body: "God is King, working salvation. He divided the sea, smashed the heads of the sea dragons, and crushed the heads of Leviathan. In pain, this description says the enemy is real, and that the King has already acted against him."
+          },
+          {
+            name: "Isaiah 27:1",
+            body: "The Lord will take his sharp, great, and mighty sword and bring judgment on Leviathan, the fleeing and coiling serpent, and slay the dragon of the sea. Evil is not ignored; it is appointed for judgment."
+          },
+          {
+            name: "Revelation 12:7-9",
+            body: "The great dragon is “that ancient serpent called the devil and Satan, the deceiver of the whole world.” He fights, but he is not strong enough, and he is hurled down. Satan is a supernatural enemy, not a rival god."
+          },
+          {
+            name: "When we are hurting",
+            body: "This helps us confront evil without despair. We may name the harm, remember that the adversary works by deceit and hostility, and still look to the Lord who judges Leviathan. Job’s own story shows that Satan’s reach is limited by God, and that the dragon’s defeat is certain even while suffering remains."
+          }
+        ]
+      },
+      {
+        prompt:
+          "In 42:2 what does Job understand about the Lord?",
+        passageExtracts: [{ ref: "Job 42:2", label: "Job 42:2" }],
+        revealLabel: "Reveal theologian comments",
+        requireAnswer: true,
+        commentsSummary:
+          "In 42:2 Job understands that the Lord can do all things, and that no plan of his can be thwarted. After the whirlwind speeches, Job confesses God’s unlimited power and unstoppable purpose. He no longer speaks as if he could put God’s justice on trial; he acknowledges that the Lord’s will stands.",
+        comments: [
+          {
+            name: "Job 42:2",
+            body: "“I know that You can do all things, and that no plan of Yours can be thwarted.” Job’s understanding is twofold: God’s power is without limit, and God’s purpose cannot be blocked by creature, circumstance, or opponent."
+          },
+          {
+            name: "What this corrects",
+            body: "Earlier Job spoke as though God’s governance had failed him. Here he grants that the Lord is able to do all things, including what Job himself could not do with his own right hand (40:14)."
+          },
+          {
+            name: "Matthew Henry",
+            body: "Henry reads this confession as Job owning God’s sovereignty: the Lord does what he pleases, and nothing can defeat what he intends. That knowledge humbles Job and prepares the rest of his reply."
+          },
+          {
+            name: "John Gill",
+            body: "Gill takes the verse as Job’s acknowledgment of divine omnipotence and of counsels that always come to pass. What Job now understands is not a full explanation of his suffering, but the Lord’s power and unthwarted purpose."
+          }
+        ]
+      },
+      {
+        prompt:
+          "In 40:3-5 what does Job recognise about his understanding and the limits of it?",
+        passageExtracts: [{ ref: "Job 40:3-5", label: "Job 40:3-5" }],
+        revealLabel: "Reveal theologian comments",
+        requireAnswer: true,
+        commentsSummary:
+          "In 40:3–5 Job recognises that his understanding is limited and that he has no adequate reply to the Lord. He calls himself insignificant, asks how he can answer, and places his hand over his mouth. He has spoken once and twice, yet he has no answer and nothing further to add. The limit he owns is not only a shortage of words; it is the boundary of a creature’s knowledge before the God who has spoken from the whirlwind.",
+        comments: [
+          {
+            name: "Job 40:3-5",
+            body: "“Behold, I am insignificant. How can I reply to You? I place my hand over my mouth. I have spoken once, but I have no answer—twice, but I have nothing to add.” Job recognises that what he has said cannot stand as an answer to the Lord, and that his understanding stops short of the case he had pressed."
+          },
+          {
+            name: "The limit he owns",
+            body: "Job does not claim a fuller explanation. He admits that he is small before God, that further speech would exceed what he can rightly say, and that silence is now the honest measure of his knowledge."
+          },
+          {
+            name: "Matthew Henry",
+            body: "Henry reads this reply as Job’s confession that he is vile and unable to answer God. Laying the hand on the mouth marks the end of contention: Job sees that his wisdom is too little to dispute with the Lord."
+          },
+          {
+            name: "John Gill",
+            body: "Gill takes the words as Job owning his meanness and insufficiency. Having spoken once and again, Job acknowledges that he has nothing to answer, and that he will not proceed beyond the limit of what he understands."
+          }
+        ]
+      },
+      {
+        prompt:
+          "Job finally hears God speak to him. How is the Christian in a better place than Job now that God has spoken to us through his living word, the Lord Jesus?",
+        passageExtracts: [
+          { ref: "Job 38:1", label: "The Lord answers Job" },
+          { ref: "Job 42:5", label: "Job 42:5" },
+          { ref: "Hebrews 1:1-3", label: "God has spoken by his Son" },
+          { ref: "John 1:14", label: "The Word became flesh" }
+        ],
+        revealLabel: "Reveal theologian comments",
+        requireAnswer: true,
+        commentsSummary:
+          "Job waited through long silence, then heard God from the whirlwind and said that his ears had heard of the Lord, but now his eyes had seen him. That meeting was real grace, yet it came after prolonged darkness and did not yet show the full face of God’s saving purpose. The Christian is in a better place because God has spoken finally and fully in his Son. Hebrews says that in these last days God has spoken to us by his Son, the radiance of his glory and the exact representation of his nature, who has provided purification for sins. John says the Word became flesh, full of grace and truth. Believers hear the living Word himself, not only a voice from the storm. In Jesus they meet the God Job longed to see, and they meet him as Saviour, with sins purified and a finished word that remains.",
+        comments: [
+          {
+            name: "What Job received",
+            body: "After chapters of dispute and silence, the Lord answered Job out of the whirlwind. Job later confessed, “My ears had heard of You, but now my eyes have seen You.” Hearing God speak was the turning point, but Job still saw from a distance, without the open revelation of the Son."
+          },
+          {
+            name: "Hebrews 1:1-3",
+            body: "“On many past occasions and in many different ways, God spoke to our fathers through the prophets. But in these last days He has spoken to us by His Son.” The Christian stands after that fuller speech. The Son is the radiance of God’s glory and the exact representation of his nature, and he has provided purification for sins."
+          },
+          {
+            name: "John 1:14",
+            body: "“The Word became flesh and made His dwelling among us. We have seen His glory, the glory of the one and only Son from the Father, full of grace and truth.” God’s living word is the Lord Jesus himself. What Job heard in part, the church receives in the Son who came near."
+          },
+          {
+            name: "A better place",
+            body: "Job longed for God to answer and to stand with him. The Christian has the answer God has given in Jesus: not only majesty that humbles, but grace that cleanses, truth that remains, and a Mediator who has sat down at the right hand of the Majesty on high. Suffering is still real, yet the believer hears God through the living Word and is not left with silence or with a word that stops short of the cross and the risen Son."
+          }
+        ]
+      },
+      {
+        prompt:
+          "The word \"repent\" in v6 could also be translated \"am comforted\". Reflect on how repentance of his protest, or his deep comfort with God could describe the place he has arrived at.",
+        passageExtracts: [
+          { ref: "Job 42:1-6", label: "Job 42:1-6" }
+        ],
+        revealLabel: "Reveal theologian comments",
+        requireAnswer: true,
+        commentsSummary:
+          "In 42:6 Job retracts his words and, in the BSB, repents in dust and ashes. The Hebrew verb can also carry the sense of being comforted or consoled. Both readings describe the place he has reached after seeing God. As repentance, the verse marks the end of his protest: he withdraws the charges that put God’s rule on trial, and he takes the low place of dust and ashes. As comfort, the verse marks rest after the storm: having seen the Lord, Job is no longer sustained by argument, but is consoled in God’s presence. The two senses belong together. Job arrives where protest gives way, and where the sufferer is comforted not by a full explanation of his pain, but by God himself.",
+        comments: [
+          {
+            name: "Job 42:6",
+            body: "“Therefore I retract my words, and I repent in dust and ashes.” Job has just said that his ears had heard of the Lord, but now his eyes have seen him. The place he arrives at is humility before the God he has now seen."
+          },
+          {
+            name: "Repentance of his protest",
+            body: "Read as repentance, the verse describes Job turning from the protest that defended himself by questioning God’s justice. He retracts his words. Dust and ashes, already the signs of his grief, become the place where he abandons the case he had pressed against the Lord."
+          },
+          {
+            name: "Deep comfort with God",
+            body: "The same verb can be translated “am comforted.” On that reading, Job is not only sorry; he is consoled. After seeing God, he finds comfort in the Lord’s presence, even while he remains in dust and ashes and without the explanation he once demanded."
+          },
+          {
+            name: "The place he has arrived at",
+            body: "Repentance and comfort meet here. Job leaves the seat of dispute, and he rests in the God who has spoken. The end of protest is not emptiness. It is the comfort of a man who has seen the Lord and no longer needs to win his case in order to be held by him."
+          },
+          {
+            name: "Matthew Henry",
+            body: "Henry reads Job’s words as true repentance: he abhors himself and turns from what he has spoken amiss. That repentance is the way into peace with God, so that the humbled sufferer is also the one who may be comforted."
+          }
+        ]
+      },
+      {
+        prompt:
+          "Job is declared to have spoken rightly of God (42:7) Even though there have been times when he has got things wrong. How has Job shown a faith in God more genuine than that of his friends?",
+        passageExtracts: [
+          { ref: "Job 42:7-8", label: "Job 42:7-8" },
+          { ref: "Job 13:15", label: "Job 13:15" },
+          { ref: "Job 19:25-27", label: "Job 19:25-27" }
+        ],
+        revealLabel: "Reveal theologian comments",
+        requireAnswer: true,
+        commentsSummary:
+          "In 42:7 the Lord says that Job’s friends have not spoken about him accurately, as his servant Job has. Job has sometimes spoken wrongly, especially when protest charged God’s justice. Even so, his faith is more genuine than that of his friends. Job kept speaking to God, not only about God. He held to the Lord in the dark: “Though He slay me, I will hope in Him,” and he looked for his Redeemer to stand and for his own eyes to see God. The friends defended a tidy system and treated Job’s pain as proof of hidden guilt. Job refused to let go of God, told the truth about his anguish, and at last bowed, retracted his words, and prayed for the friends who had accused him. Genuine faith here is living trust that stays with God, confesses what is wrong, and still seeks him.",
+        comments: [
+          {
+            name: "Job 42:7-8",
+            body: "“You have not spoken about Me accurately, as My servant Job has.” The Lord is angry with Eliphaz and his two friends, and he calls Job his servant. Job must pray for them, and the Lord will accept that prayer. The verdict does not mean Job never erred; it means his speech about God was truer than theirs."
+          },
+          {
+            name: "Faith that speaks to God",
+            body: "The friends spoke about God in settled formulas and applied them against Job. Job brought his complaint, his confusion, and his hope to God himself. A faith that wrestles with God is more genuine than a faith that protects a system and keeps God at a safe distance."
+          },
+          {
+            name: "Job 13:15 and 19:25-27",
+            body: "“Though He slay me, I will hope in Him.” Later Job says, “I know that my Redeemer lives,” and that in his flesh he will see God. Even when he has misread his suffering, he still looks to the Lord rather than abandoning him."
+          },
+          {
+            name: "Where Job got things wrong",
+            body: "Job sometimes spoke as if God were his enemy, and he defended himself in ways the Lord later corrected. Genuine faith is not flawless speech. It is the trust that remains directed toward God, receives correction, and turns from protest to repentance."
+          },
+          {
+            name: "Matthew Henry",
+            body: "Henry notes that Job spoke better of God than his friends did, because he maintained God’s sovereignty and his own integrity before him, while they condemned Job in order to defend their doctrine. The Lord accepts Job and makes him the intercessor for those who had judged him."
+          }
+        ]
+      },
+      {
+        prompt:
+          "When God commands the friends to sacrifice, and Job to pray for them so that they can be restored to God's favour (42:8-9), how is God contradicting the friends theology, blessing Job and preparing for Jesus?",
+        passageExtracts: [
+          { ref: "Job 42:7-9", label: "Job 42:7-9" },
+          { ref: "1 Timothy 2:5", label: "1 Timothy 2:5" },
+          { ref: "Hebrews 7:25", label: "Hebrews 7:25" }
+        ],
+        revealLabel: "Reveal theologian comments",
+        requireAnswer: true,
+        commentsSummary:
+          "In 42:8–9 the Lord commands Eliphaz, Bildad, and Zophar to offer burnt offerings and to go to Job, who will pray for them. The Lord accepts Job’s prayer and does not deal with the friends according to their folly. This contradicts their theology. They had treated suffering as proof of guilt and favour as the reward of a person’s own standing. Here the friends, who thought themselves the secure ones, need sacrifice and the prayer of the man they condemned. God blesses Job by calling him “My servant,” accepting his intercession, and making him the means of their restoration. The pattern prepares for Jesus: sacrifice for sin, and a mediator whose prayer is accepted. There is one mediator between God and men, the man Christ Jesus, and he always lives to intercede for those who draw near to God through him.",
+        comments: [
+          {
+            name: "Job 42:8-9",
+            body: "The friends must take seven bulls and seven rams, go to God’s servant Job, and sacrifice a burnt offering. Job will pray for them, the Lord will accept his prayer, and he will not deal with them according to their folly. They do as the Lord commanded, and the Lord accepts Job’s request."
+          },
+          {
+            name: "Contradicting the friends’ theology",
+            body: "The friends taught that God blesses the righteous and afflicts the guilty, and they treated Job’s losses as evidence against him. God overturns that reading. The friends are the ones under wrath for speaking wrongly, and their restoration does not come from their doctrine or their record. It comes through sacrifice and through the prayer of the sufferer they judged."
+          },
+          {
+            name: "Blessing Job",
+            body: "God honours Job as his servant, receives his prayer, and places the friends’ return to favour in Job’s hands. The man they accused is the one God accepts, and the blessing includes the grace to intercede for those who wounded him."
+          },
+          {
+            name: "Preparing for Jesus",
+            body: "The sacrifice and the accepted prayer point ahead to Christ. Sinners are restored to God’s favour through a mediator, not through their own defence. “There is one God, and there is one mediator between God and men, the man Christ Jesus.” He “is able to save completely those who draw near to God through Him, since He always lives to intercede for them.”"
+          },
+          {
+            name: "Matthew Henry",
+            body: "Henry reads the command as humbling the friends and honouring Job. They must seek God by sacrifice, and they must seek it through Job’s prayer. That acceptance of the mediator’s request displays God’s mercy and foreshadows the intercession on which sinners depend."
+          }
+        ]
+      }
+    ]
   }
 };
